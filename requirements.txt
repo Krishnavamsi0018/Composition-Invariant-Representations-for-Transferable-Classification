@@ -1,0 +1,16 @@
+# Verified against the environment the reported results were produced in.
+# Python 3.11.9 on Windows 11.
+
+numpy==2.4.6
+pandas==2.2.3
+scipy==1.17.1
+scikit-learn==1.9.0
+statsmodels==0.15.0
+matplotlib==3.11.1
+
+xgboost==3.2.0
+lightgbm==4.7.0
+shap==0.51.0
+
+# Empirical-Bayes batch correction (combat.pycombat). PyPI package name is "combat".
+combat==0.3.3
