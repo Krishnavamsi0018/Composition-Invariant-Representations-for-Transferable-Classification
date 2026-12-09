@@ -54,7 +54,14 @@ def save(fig, name):
 
 # ============================ Figure 1: study design ============================
 def fig1():
-    fig, ax = plt.subplots(figsize=(7.2, 5.4))
+    """Study design.
+
+    The secondary prognostic task moved to the supplementary, so this figure no longer
+    draws it: the prognostic cohorts, the Task 2 branch, its classifier row and its
+    survival-validation box are gone, and the detection flow is centred rather than
+    confined to the left half. The manuscript caption is unchanged in substance.
+    """
+    fig, ax = plt.subplots(figsize=(7.2, 5.0))
     ax.set_xlim(0, 100); ax.set_ylim(0, 78); ax.axis("off")
 
     def box(x, y, w, h, txt, fc, ec, fs=7.2, bold=False):
@@ -70,47 +77,57 @@ def fig1():
 
     ax.text(50, 75.5, "Public gastric-tissue transcriptome cohorts (NCBI GEO)",
             ha="center", fontsize=8.6, fontweight="bold")
-    box(1, 63, 30, 9.5, "DISCOVERY\nGSE66229 (ACRG)\n300 tumour / 100 normal\nAffymetrix U133 Plus 2.0",
+    box(7, 63, 39, 9.5,
+        "DISCOVERY\nGSE66229 (ACRG)\n300 tumour / 100 normal\nAffymetrix U133 Plus 2.0",
         "#DCE9F2", BLUE)
-    box(34, 63, 32, 9.5, "EXTERNAL DETECTION\nGSE54129 (111/21) · GSE13911 (38/31)\nGSE79973 (10/10)\nAffymetrix U133 Plus 2.0",
+    box(54, 63, 39, 9.5,
+        "EXTERNAL VALIDATION\nGSE54129 (111/21) · GSE13911 (38/31)\nGSE79973 (10/10)\n"
+        "Affymetrix U133 Plus 2.0",
         "#FAE6D2", ORANGE)
-    box(69, 63, 30, 9.5, "PROGNOSTIC\nGSE84437 (n=433, HT-12 v3)\nGSE15459 (n=192, U133 Plus 2.0)\noverall survival",
-        "#DEEEDE", GREEN)
 
-    box(4, 51, 44, 7.5, "Probe to gene-symbol collapse (max-mean probe)\n22,880 genes shared across U133 Plus 2.0 cohorts",
+    box(6, 49.5, 88, 9.5,
+        "COMMON PREPROCESSING\n"
+        "probe to gene-symbol collapse, map frozen on discovery cohort "
+        "· 22,880 shared genes\n"
+        "two normalisation strategies compared:  "
+        "N1 cohort-wise gene z-score  vs  N2 within-sample rank",
         "#F4F4F4", GREY, fs=7.0)
-    box(53, 51, 44, 7.5, "Two normalisation strategies\nN1 cohort-wise gene z-score  ·  N2 within-sample rank",
-        "#F4F4F4", GREY, fs=7.0)
-    arrow(16, 63, 20, 58.6); arrow(50, 63, 40, 58.6); arrow(84, 63, 80, 58.6)
+    arrow(26, 63, 34, 59.6)
+    arrow(73, 63, 66, 59.6)
 
-    box(4, 38.5, 44, 9, "TASK 1 — EARLY DETECTION\nWelch t + BH-FDR filter, L1 stability selection\n"
-        "one-standard-error panel-size rule (nested 10x3 CV)\nparsimonious 8-gene panel",
+    box(18, 37.0, 64, 8.5,
+        "DETECTION TASK\n"
+        "Welch t + BH-FDR filter · L1 stability selection inside every fold\n"
+        "one-standard-error panel-size rule (nested 10×3 CV) → 8-gene panel",
         "#DCE9F2", BLUE, fs=7.0)
-    box(53, 38.5, 44, 9, "TASK 2 — RISK ASSESSMENT\nunivariable Cox screen, L1 stability selection\n"
-        "3-year mortality label (5x4 CV)\n25-gene prognostic panel",
-        "#DEEEDE", GREEN, fs=7.0)
-    arrow(26, 51, 26, 47.9); arrow(75, 51, 75, 47.9)
+    arrow(50, 49.5, 50, 46.6)
 
-    box(4, 26.5, 44, 8.5, "11 classifiers, nested grid search\nlogistic · elastic-net · NB · k-NN · SVM · RF\n"
-        "extra-trees · GB · XGBoost · LightGBM · MLP", "#FFFFFF", "#444444", fs=6.8)
-    box(53, 26.5, 44, 8.5, "9 classifiers, nested grid search\nplus clinical baseline (age, sex, pT, pN)\n"
-        "and combined clinical + genomic model", "#FFFFFF", "#444444", fs=6.8)
-    arrow(26, 38.5, 26, 35.4); arrow(75, 38.5, 75, 35.4)
+    box(18, 25.5, 64, 8.5,
+        "11 classifier families, nested grid search\n"
+        "logistic · elastic-net · naive Bayes · k-NN · SVM · random forest\n"
+        "extra-trees · gradient boosting · XGBoost · LightGBM · MLP",
+        "#FFFFFF", "#444444", fs=6.8)
+    arrow(50, 37.0, 50, 34.6)
 
-    box(1, 13.5, 31, 9, "External validation\n3 independent cohorts\nAUROC · Sn · Sp · balanced acc.\ncalibration · decision curves",
+    box(11, 13.5, 35, 9,
+        "External validation\n3 independent cohorts\nAUROC · Sn · Sp · balanced acc.\n"
+        "calibration · decision curves",
         "#FAE6D2", ORANGE, fs=6.8)
-    box(34.5, 13.5, 31, 9, "Case-mix stress test\nsynthetic batches, tumour\nfraction 10-90%\nthreshold drift analysis",
+    box(54, 13.5, 35, 9,
+        "Case-mix stress test\nspecimens held fixed, tumour\nfraction varied 10-90%\n"
+        "threshold-displacement analysis",
         "#F6E0E0", RED, fs=6.8)
-    box(68, 13.5, 31, 9, "Survival validation\nKaplan-Meier by tertile\nlog-rank · Cox HR\nc-index, external cohort",
-        "#DEEEDE", GREEN, fs=6.8)
-    arrow(20, 26.5, 16, 22.6); arrow(30, 26.5, 44, 22.6); arrow(75, 26.5, 83, 22.6)
+    arrow(42, 25.5, 28, 22.6)
+    arrow(58, 25.5, 72, 22.6)
 
-    box(20, 2.5, 60, 8, "EXPLAINABILITY LAYER\nTreeSHAP global and local attributions · cross-cohort attribution stability\n"
+    box(20, 2.5, 60, 8,
+        "EXPLAINABILITY LAYER\n"
+        "TreeSHAP global and local attributions · cross-cohort attribution stability\n"
         "multi-method importance concordance · leave-one-gene-out ablation",
         "#EDE9F5", PURPLE, fs=7.0)
-    arrow(16, 13.5, 35, 10.7); arrow(50, 13.5, 50, 10.7); arrow(83, 13.5, 65, 10.7)
+    arrow(28, 13.5, 42, 10.7)
+    arrow(72, 13.5, 58, 10.7)
     save(fig, "fig01_design")
-
 
 # ============================ Figure 2: cohort landscape ============================
 def fig2():
