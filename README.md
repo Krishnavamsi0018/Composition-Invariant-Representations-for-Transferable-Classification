@@ -99,10 +99,17 @@ python code/14_strengthen.py       # 500 random panels, published panels, mechan
 python code/20_combat.py           # ComBat arm of the composition experiment
 python code/04_prognosis.py        # secondary task (survival)
 python code/04b_prog_oof.py        # out-of-fold scores for the secondary task
+python code/43_synthetic.py        # synthetic validation of the closed form        -> work/synth.json
 python code/07_figures.py          # main figures                                   -> figs/
 python code/15_fig12.py            # figure 12
 python code/21_fig13.py            # figure 13
+python code/44_fig14.py            # figure 14, synthetic validation
 ```
+
+`43_synthetic.py` needs no downloaded data: it generates instances from a known
+two-Gaussian model and checks the predicted threshold displacement against the observed
+one. It is the quickest way to see the central claim reproduce, and it runs in under a
+minute.
 
 ### Study B — DNA methylation
 
@@ -127,6 +134,7 @@ verified independently from methylation-predicted sex. It writes
 | Path | Contents |
 |---|---|
 | `work/` | per-cohort `.npz` matrices, `cohort_summary.json`, model and robustness results |
+| `work/synth.json` | synthetic validation: per-composition scores, per-family swings, 12 configurations |
 | `work4/cohorts.json` | cohort manifest — 337,676 common autosomal CpGs across 4 cohorts |
 | `work4/meth5.npz` | assembled β matrices (large, ~660 MB) |
 | `work4/results.json`, `scores.npz` | model performance and per-sample scores |
